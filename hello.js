@@ -13,3 +13,5 @@ console.log("the sum of " + num1 + " & " + num2 + " is " + sum);
 console.log("the difference of " + num1 + " & " + num2 + " is " + diff); 
 console.log("the product of " + num1 + " & " + num2 + " is " + prod); 
 console.log("the quotient  " + num1 + " & " + num2 + " is " + quo); 
+
+console.log("this is the lab/factorial branch");
