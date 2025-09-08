@@ -1,93 +1,74 @@
 const readline = require("readline");
 
 const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout,
+    input:process.stdin,
+    output:process.stdout
 })
 
-function mainMenu() {
-    console.log("factorial Application");
+function mainMenu()     {
+    console.log("Factorial Application");
 
-console.log("1. say hello");
-console.log("2. compute factorial");
-console.log("3. exit");
+console.log("1. Say Hello");
+console.log("2. Compute Factorial");
+console.log("3. Exit");
 
-rl.question("enter your choice (1-3)", choice => {
+rl.question("Enter your choice (1-3): ", choice =>{
     
-if(choice === "1") {
-    console.log("hello there");
-    rl.close(); 
+    if(choice==="1"){
+        console.log("Hello There!");
+        backToMenu();
+    } else if (choice==="2"){
+        computeFactorial();
 
-} else if (choice === "2") {
-    console.log("factorial");
-
-    rl.question("enter a number for factorial: ", (numster) => { 
-        let num = parseInt(numster);
-        
-        if (isNaN(num) || num < 0) { 
-            console.log("please enter a non-negative integer");
+    } else if (choice==="3"){
+        console.log("Exiting program...Goodbye");
+        rl.close();
         } else {
-            let fact = 1;
-            for (let i = 1; i <= num; i++) { 
-                fact *= i;
+        console.log("Invalid choice. Please Try Again");
+        mainMenu()
+    }
+
+})
+}
+function computeFactorial(){
+console.log("Factorial");
+
+        rl.question("Enter a number for factorial: ", (numStr) =>{
+            let num = parseInt(numStr);
+
+            if(isNaN(num) || num<0){
+                console.log("Please enter a non-negative integer");
+            } else {
+
+                let fact = 1;
+
+                for (let i = 1; i <= num ; i++){
+                    fact *=i;
+                }
+
+                console.log("The factorial of "+ num + " is " + fact);
             }
-            console.log("the factorial of " + num + " is " + fact); 
-        }
+            backToMenu();
+        });
+    }
 
-        rl.close(); 
-    });
+function backToMenu(){
+    console.log("--------");
+    console.log("1. Back to menu");
+    console.log("2. Exit");
 
-} else if (choice === "3") {
-    console.log("exiting progam... goodbye");
-    rl.close(); 
-
-} else {
-    console.log("invalid choice. Please try again");
-    rl.close();     
-}
-
-});
-
-}
-
-console.log("factorial Application");
-
-console.log("1. say hello");
-console.log("2. compute factorial");
-console.log("3. exit");
-
-rl.question("enter your choice (1-3)", choice => {
-    
-if(choice === "1") {
-    console.log("hello there");
-    rl.close(); 
-
-} else if (choice === "2") {
-    console.log("factorial");
-
-    rl.question("enter a number for factorial: ", (numster) => { 
-        let num = parseInt(numster);
-        
-        if (isNaN(num) || num < 0) { 
-            console.log("please enter a non-negative integer");
+    rl.question("What would you like to do next? (1-2): ", (backtoMenuChoice) => {
+        if(backtoMenuChoice ==="1"){
+            console.clear();
+            mainMenu();
+        } else if (backtoMenuChoice ==="2"){
+            console.log("Exiting program...Goodbye");
+            rl.close();
         } else {
-            let fact = 1;
-            for (let i = 1; i <= num; i++) { 
-                fact *= i;
-            }
-            console.log("the factorial of " + num + " is " + fact); 
+            console.log("Invalid Choice. Please Try Again");
+            backToMenu();
         }
-
-        rl.close(); 
-    });
-
-} else if (choice === "3") {
-    console.log("exiting progam... goodbye");
-    rl.close();         
-
-} else {
-    console.log("invalid choice. Please try again");
-    rl.close();     
+    })
 }
 
-});
+mainMenu();
