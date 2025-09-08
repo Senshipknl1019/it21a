@@ -15,34 +15,35 @@ rl.question("enter your choice (1-3)", choice => {
     
 if(choice === "1") {
     console.log("hello there");
-    rl.close(); // added to exit after handling option 1
+    rl.close(); 
 
 } else if (choice === "2") {
     console.log("factorial");
 
-    rl.question("enter a number for factorial: ", (numster) => { // FIXED: moved callback inside question()
+    rl.question("enter a number for factorial: ", (numster) => { 
         let num = parseInt(numster);
         
-        if (isNaN(num) || num < 0) { // FIXED: corrected if condition syntax
+        if (isNaN(num) || num < 0) { 
             console.log("please enter a non-negative integer");
         } else {
             let fact = 1;
-            for (let i = 1; i <= num; i++) { // FIXED: logic error (was multiplying by 1)
+            for (let i = 1; i <= num; i++) { 
                 fact *= i;
             }
-            console.log("the factorial of " + num + " is " + fact); // FIXED: typo ("od" → "of")
+            console.log("the factorial of " + num + " is " + fact); 
         }
 
-        rl.close(); // added to close readline after processing factorial
+        rl.close(); 
     });
 
 } else if (choice === "3") {
     console.log("exit");
-    rl.close(); // added to exit
+    rl.close(); 
 
 } else {
     console.log("invalid choice. Please try again");
-    rl.close(); // added to close on invalid input
+    rl.close(); 
+    
 }
 
 });
