@@ -19,6 +19,7 @@ if(choice==="1"){
     console.log("factorial");
 } else if (choice==="3"){
     console.log("exit");
+    
 
 }else{
     

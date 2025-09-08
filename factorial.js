@@ -37,7 +37,7 @@ if(choice === "1") {
     });
 
 } else if (choice === "3") {
-    console.log("exit");
+    console.log("exiting progam... goodbye");
     rl.close(); 
 
 } else {
