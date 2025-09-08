@@ -83,7 +83,7 @@ if(choice === "1") {
 
 } else if (choice === "3") {
     console.log("exiting progam... goodbye");
-    rl.close(); 
+    rl.close();         
 
 } else {
     console.log("invalid choice. Please try again");
