@@ -4,59 +4,84 @@ class Hero {
     constructor(name, health, attack) {
         this.name = name;
         this.#health = health;
-        this.attack = attack;
+        this._attack = attack;
+        this.items = [];
     }
 
-    gethealth() {
+    get health() {
         return this.#health;
     }
-    getStats(){
 
+    get nameOnly() {
+        return this.name;
+    }
+
+    get attack() {
+        return this._attack;
+    }
+
+    getStats() {
         console.log("Name: " + this.name);
-        console.log("health: "+ this.#health);
-        console.log("attack: "+ this.attack)
+        console.log("Health: " + this.#health);
+        console.log("Attack: " + this._attack);
+    }
+
+    addItem(item) {
+        this.items.push(item);
+    }
+
+    totalAttack() {
+        return this._attack + this.items.reduce((sum, i) => sum + i.bonusAttack, 0);
     }
 }
 
-class thorin extends Hero {
-
+class Thorin extends Hero {
     useAbility() {
         console.log(`${this.name} uses Pawir strike`);
     }
 }
 
-class gandalf extends Hero{
-    constructor(name, health, attack, mana){
-        super(name,health,attack);
+class Item {
+    constructor(name, bonusAttack) {
+        this.name = name;
+        this.bonusAttack = bonusAttack;
+    }
+}
+
+/*
+class Gandalf extends Hero {
+    constructor(name, health, attack, mana) {
+        super(name, health, attack);
         this.mana = mana;
     }
-    useAbility(){
+
+    useAbility() {
         console.log(`${this.name} cast payirbol`);
     }
 }
-class item{
-    constructor(name,bonusAttack){
-        this.name + name;
-        this.bonusattack = this.bonusattack;
-    }
-}
+*/
 
-const sword = new item("sword", );
-const staff = new item("staff", 5);
+const sword = new Item("Sword", 5);
+const thorin = new Thorin("Thorin", 100, 10);
 
-const thorin = new Warrior("thorin", 100, 10);
-//warrior.useAbility();  
-warrior.getStats();
+console.log(thorin.totalAttack());
+thorin.addItem(sword);
+console.log(thorin.totalAttack());
+thorin.addItem(sword);
+console.log(thorin.totalAttack());
+thorin.addItem(sword);
+console.log(thorin.totalAttack());
 
+/*
+// const staff = new Item("Staff", 5);
+// const gandalf = new Gandalf("Gandalf", 80, 8, 50);
 
+// console.log(gandalf.nameOnly);
+// console.log(gandalf.attack);
 
-const gandalf = new Mage("gandalf", 80, 8, 50);
-//mage.useAbility(); 
-mage.getStats(); 
+// gandalf.addItem(staff);
+// console.log(gandalf.totalAttack());
 
-function performAbility(hero){
-    console.log("\n");
-    hero.useAbility();
-}
-performAbility(thorin);
-performAbility(Gandalf);
+// gandalf.useAbility();
+// gandalf.getStats();
+*/
