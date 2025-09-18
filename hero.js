@@ -10,26 +10,53 @@ class Hero {
     gethealth() {
         return this.#health;
     }
-}
+    getStats(){
 
-class Warrior extends Hero {
-    useAbility() {
-        console.log(`${this.name} uses Power Strike`);
+        console.log("Name: " + this.name);
+        console.log("health: "+ this.#health);
+        console.log("attack: "+ this.attack)
     }
-
 }
-class Mage extends Hero{
+
+class thorin extends Hero {
+
+    useAbility() {
+        console.log(`${this.name} uses Pawir strike`);
+    }
+}
+
+class gandalf extends Hero{
     constructor(name, health, attack, mana){
         super(name,health,attack);
         this.mana = mana;
     }
     useAbility(){
-        console.log(`${this.name} cast fireball`);
+        console.log(`${this.name} cast payirbol`);
+    }
+}
+class item{
+    constructor(name,bonusAttack){
+        this.name + name;
+        this.bonusattack = this.bonusattack;
     }
 }
 
-const warrior = new Warrior("thorin", 100, 10);
-warrior.useAbility();  
+const sword = new item("sword", );
+const staff = new item("staff", 5);
 
-const mage = new Mage("gandalf", 80, 8, 50);
-mage.useAbility();  
+const thorin = new Warrior("thorin", 100, 10);
+//warrior.useAbility();  
+warrior.getStats();
+
+
+
+const gandalf = new Mage("gandalf", 80, 8, 50);
+//mage.useAbility(); 
+mage.getStats(); 
+
+function performAbility(hero){
+    console.log("\n");
+    hero.useAbility();
+}
+performAbility(thorin);
+performAbility(Gandalf);
