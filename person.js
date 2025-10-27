@@ -17,7 +17,10 @@ getName(){
          console.log("-----------------");
     }
 }
-const person1 = new Person ("Coco Martin",24, "Masahista");
+const person1 = new Person ("tae",101, "shetsharon");
+const person2 = new Person ("folken",19, "Maesherep");
 
 person1.getName();
 person1.displayInfo();
+person2.getName();
+person2.displayInfo();

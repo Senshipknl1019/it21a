@@ -6,12 +6,28 @@
   <title>Radar Chart</title>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    .container {
+        display:flex;
+        justify-content: center;
+        background-color: rgb(226,22,6,226);
+    }
+  </style>
+
 </head>
 <body>
 
   <h1>dashboard</h1>
-    <canvas id="lineChart"></canvas>
-    <canvas id="radarChart"></canvas>
+  <div class="container">
+    <div>
+        <canvas id="lineChart"></canvas>
+    </div>
+    <div>
+         <canvas id="radarChart"></canvas>
+    </div>
+  </div>
+    
  <body>
-    <script src=" dashboard.js"></script>
+    <script src="dashboard.js"></script>
 </html>
