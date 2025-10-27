@@ -23,6 +23,15 @@
       margin-bottom: 30px;
     }
 
+    /* Add Bootstrap card with green background */
+    .card {
+      background-color: #d4edda; /* Light green */
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 1100px;
+      margin: 0 auto 20px auto; /* center card horizontally and add bottom margin */
+    }
+
     .container {
       display: flex;
       justify-content: space-around;
@@ -43,12 +52,14 @@
 <body>
   <h1>Dashboard</h1>
 
-  <div class="container">
-    <div>
-      <canvas id="linechart"></canvas>
-    </div>
-    <div>
-      <canvas id="radarChart"></canvas>
+  <div class="card">
+    <div class="container">
+      <div>
+        <canvas id="linechart"></canvas>
+      </div>
+      <div>
+        <canvas id="radarChart"></canvas>
+      </div>
     </div>
   </div>
 
